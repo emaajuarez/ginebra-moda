@@ -503,17 +503,17 @@ button {
 }
 
 .hero-overlay h1 {
-  margin: 0 0 14px;
+  margin: 0 0 26px;
   font-family: var(--font-serif);
   font-size: clamp(44px, 5.8vw, 72px);
   font-weight: 500;
-  line-height: 1.02;
-  color: var(--text);
+  line-height: 1.04;
+  color: #CF6B80;
 }
 
 .hero-overlay h1 em {
   font-style: italic;
-  color: var(--accent-choco);
+  color: #CF6B80;
 }
 
 .hero-lead {
@@ -1271,7 +1271,7 @@ button {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 19px;
-  color: var(--accent-choco);
+  color: #CF6B80;
 }
 
 .footer-meta {
@@ -1834,6 +1834,8 @@ button {
   body {
     padding-bottom: 66px;
   }
+  .announcement-bar,
+  .site-header,
   .hide-mobile,
   .main-tabs,
   .cart-label {
