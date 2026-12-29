@@ -322,8 +322,11 @@ function renderQrCode(container, text) {
 function refreshQrModal() {
   const payload = buildQrPayload();
   const url = buildWhatsAppUrl(payload.message);
+  const isMobile = window.matchMedia("(max-width: 768px)").matches;
 
-  document.getElementById("qrModalTitle").textContent = payload.title;
+  document.getElementById("qrModalTitle").textContent = isMobile
+    ? "Finalizá tu compra por WhatsApp"
+    : payload.title;
   document.getElementById("qrProductSummary").innerHTML = payload.summaryHtml;
 
   const sizePicker = document.getElementById("qrSizePicker");
