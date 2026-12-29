@@ -1254,7 +1254,7 @@ button {
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border);
-  padding: 48px 0 60px;
+  padding: 52px 0 64px;
   text-align: center;
   background: var(--surface);
 }
@@ -1263,21 +1263,64 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 18px;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
 }
 
 .footer-slogan {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 19px;
+  font-size: 20px;
   color: #CF6B80;
 }
 
-.footer-meta {
-  margin: 2px 0 0;
-  font-size: 13px;
-  color: var(--text-muted);
+.footer-info-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  width: min(520px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-info-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text);
+}
+
+.footer-info-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.footer-info-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #CF6B80;
+}
+
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
 }
 
 .footer-copy {
