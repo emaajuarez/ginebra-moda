@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ginebra Moda — Indumentaria Femenina · Envíos a todo el país</title>
+  <meta name="description" content="Ginebra Moda — Indumentaria femenina en Pueyrredón 993, Salta Capital. Envíos a todo el país y 3 cuotas sin interés. El amor propio combina con todo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Top 3-zone Utility Bar -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <span class="ann-left hide-mobile">Horarios: 9:00 a 20:00 hs</span>
+      <span class="ann-center">✦ Envíos a todo el país · 3 cuotas sin interés · Transferencia ✦</span>
+      <span class="ann-right hide-mobile">Pueyrredón 993, Salta Capital</span>
+    </div>
+  </div>
+
+  <!-- Sticky Header with Prominent Ginebra Logo & Tabs -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menú">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <nav class="main-tabs" aria-label="Secciones principales">
+          <button type="button" class="tab-link active" data-tab="inicio">Inicio</button>
+          <button type="button" class="tab-link" data-tab="productos">Productos</button>
+          <button type="button" class="tab-link tab-highlight" data-tab="combinar">Combiná tu Look</button>
+        </nav>
+      </div>
+
+      <!-- Redesigned Ginebra Logo faithful to storefront pink G + serif GINEBRA -->
+      <button type="button" class="brand-logo" data-tab="inicio" aria-label="Ir a Inicio — Ginebra Moda">
+        <span class="brand-g-mark" aria-hidden="true">
+          <svg viewBox="0 0 120 210" width="26" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M84 36 C85 16, 73 10, 61 16 C40 27, 25 65, 25 99 C25 123, 39 135, 55 133 C70 131, 80 112, 86 78 L88 60" stroke="#CF6B80" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M88 60 C86 92, 84 134, 78 164 C73 187, 62 199, 51 196 C41 193, 40 176, 51 155 C63 132, 86 112, 102 82" stroke="#CF6B80" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text-wrap">
+          <span class="brand-wordmark">GINEBRA</span>
+          <span class="brand-sub">MODA <span class="brand-heart" aria-hidden="true">♡</span></span>
+        </span>
+      </button>
+
+      <div class="nav-right">
+        <a
+          href="https://www.instagram.com/ginebramoda_"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="icon-link hide-mobile"
+          aria-label="Instagram de Ginebra Moda"
+          title="@ginebramoda_"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <button class="cart-trigger" id="cartTrigger" aria-label="Abrir bolsa de compras">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-label">Bolsa</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-out Navigation Drawer -->
+  <div class="drawer-backdrop left" id="mobileMenuDrawer" hidden aria-hidden="true">
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menú móvil">
+      <div class="drawer-header">
+        <div class="mobile-drawer-brand">
+          <span class="brand-wordmark sm">GINEBRA</span>
+          <span class="brand-sub">MODA ♡</span>
+        </div>
+        <button class="modal-close static" id="mobileMenuClose" aria-label="Cerrar menú">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-body mobile-nav-list">
+        <button type="button" class="mobile-nav-item" data-tab="inicio">Inicio</button>
+        <button type="button" class="mobile-nav-item" data-tab="productos">Todos los Productos</button>
+        <button type="button" class="mobile-nav-item accent" data-tab="combinar">✦ Combiná tu Look</button>
+        <div class="mobile-nav-divider"></div>
+        <p class="mobile-nav-heading">Categorías</p>
+        <button type="button" class="mobile-nav-sub" data-jump-cat="tops">Tops &amp; Blusas</button>
+        <button type="button" class="mobile-nav-sub" data-jump-cat="bottoms">Shorts &amp; Polleras</button>
+        <button type="button" class="mobile-nav-sub" data-jump-cat="vestidos">Vestidos</button>
+        <button type="button" class="mobile-nav-sub" data-jump-cat="conjuntos">Conjuntos</button>
+        <div class="mobile-nav-divider"></div>
+        <p class="mobile-nav-meta">
+          <strong>Envíos a todo el país</strong><br />
+          Pueyrredón 993, Salta Capital<br />
+          Horarios: 9:00 a 20:00 hs
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <main>
+    <!-- ===================== TAB 1: INICIO ===================== -->
+    <section class="tab-panel active" id="panel-inicio" data-panel="inicio">
+      <!-- Editorial Photoshoot Video Hero (plays real MP4 video if present, fallback to editorial reel) -->
+      <div class="hero-reel">
+        <video
+          class="hero-video"
+          id="heroVideo"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="images/conjunto-chocolate.jpg"
+        >
+          <source src="videos/hero-modelo.mp4" type="video/mp4" />
+        </video>
+        <div class="reel-stage" id="reelStage" aria-hidden="true">
+          <!-- Slide 1 -->
+          <div class="reel-slide active">
+            <div class="reel-triptych">
+              <img src="images/vestido-lentejuelas-negro.jpg" alt="" />
+              <img src="images/top-lentejuelas.jpg" alt="" />
+              <img src="images/conjunto-chocolate.jpg" alt="" />
+            </div>
+          </div>
+          <!-- Slide 2 -->
+          <div class="reel-slide">
+            <div class="reel-triptych">
+              <img src="images/vestido-hilo-negro.jpg" alt="" />
+              <img src="images/short-gamuzado.jpg" alt="" />
+              <img src="images/pollera-micro-tul.jpg" alt="" />
+            </div>
+          </div>
+          <!-- Slide 3 -->
+          <div class="reel-slide">
+            <div class="reel-triptych">
+              <img src="images/blusa-chocolate.jpg" alt="" />
+              <img src="images/top-lentejuelas-punta.jpg" alt="" />
+              <img src="images/short-vuelos-chocolate.jpg" alt="" />
+            </div>
+          </div>
+        </div>
+
+        <div class="reel-scrim"></div>
+
+        <div class="container hero-overlay">
+          <!-- Prominent Redesigned Emblem Logo with Storefront Pink G + Serif GINEBRA -->
+          <div class="hero-logo-badge">
+            <div class="hero-logo-lockup" role="img" aria-label="Ginebra Moda">
+              <svg class="hero-g-svg" viewBox="0 0 120 210" width="54" height="92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M84 36 C85 16, 73 10, 61 16 C40 27, 25 65, 25 99 C25 123, 39 135, 55 133 C70 131, 80 112, 86 78 L88 60" stroke="#CF6B80" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M88 60 C86 92, 84 134, 78 164 C73 187, 62 199, 51 196 C41 193, 40 176, 51 155 C63 132, 86 112, 102 82" stroke="#CF6B80" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="hero-wordmark">GINEBRA</span>
+              <span class="brand-sub">MODA <span class="brand-heart" aria-hidden="true">♡</span></span>
+            </div>
+          </div>
+
+          <p class="hero-kicker">NUEVA TEMPORADA · ENVÍOS A TODO EL PAÍS</p>
+          <h1>El amor propio<br /><em>combina con todo.</em></h1>
+          <p class="hero-lead">
+            Indumentaria femenina seleccionada en Salta Capital.
+            Combiná tus prendas favoritas y comprá directo por WhatsApp con código QR.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary btn-lg" data-tab="productos">Explorar productos</button>
+            <button type="button" class="btn btn-light btn-lg" data-tab="combinar">✦ Combiná tu Look</button>
+          </div>
+
+          <!-- Reel Controls -->
+          <div class="reel-controls">
+            <span class="reel-pill">● SESIÓN EDITORIAL</span>
+            <div class="reel-dots" id="reelDots">
+              <button type="button" class="reel-dot active" data-reel="0" aria-label="Escena 1"></button>
+              <button type="button" class="reel-dot" data-reel="1" aria-label="Escena 2"></button>
+              <button type="button" class="reel-dot" data-reel="2" aria-label="Escena 3"></button>
+            </div>
+            <button type="button" class="reel-toggle" id="reelToggle" aria-label="Pausar sesión">Pausar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust / Value Strip -->
+      <div class="benefits-strip">
+        <div class="container benefits-grid">
+          <div class="benefit-item">
+            <span class="benefit-icon">✈</span>
+            <div>
+              <strong>Envíos a todo el país</strong>
+              <span>Despachamos desde Salta a toda Argentina</span>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-icon">💳</span>
+            <div>
+              <strong>3 cuotas sin interés</strong>
+              <span>Tarjeta de crédito 1 o 3 cuotas, y transferencia</span>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-icon">📱</span>
+            <div>
+              <strong>Compra con Código QR</strong>
+              <span>Escaneá y enviá tu pedido directo por WhatsApp</span>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <span class="benefit-icon">📍</span>
+            <div>
+              <strong>Local en Salta Capital</strong>
+              <span>Pueyrredón 993 · Todos los días 9:00 a 20:00 hs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- "Abrí el placard" 4-Category Showcase (inspired by Holi Clothing) -->
+      <div class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">EXPLORÁ POR CATEGORÍA</p>
+              <h2>Abrí el placard</h2>
+            </div>
+            <button type="button" class="text-link-btn" data-tab="productos">Ver catálogo completo →</button>
+          </div>
+
+          <div class="placard-grid">
+            <button type="button" class="placard-card" data-jump-cat="vestidos">
+              <img src="images/vestido-lentejuelas-negro.jpg" alt="Vestidos Ginebra" />
+              <div class="placard-overlay">
+                <span class="placard-num">01</span>
+                <h3>Vestidos</h3>
+                <span class="placard-cta">Ver categoría →</span>
+              </div>
+            </button>
+            <button type="button" class="placard-card" data-jump-cat="tops">
+              <img src="images/top-lentejuelas.jpg" alt="Tops y Blusas Ginebra" />
+              <div class="placard-overlay">
+                <span class="placard-num">02</span>
+                <h3>Tops &amp; Blusas</h3>
+                <span class="placard-cta">Ver categoría →</span>
+              </div>
+            </button>
+            <button type="button" class="placard-card" data-jump-cat="bottoms">
+              <img src="images/short-gamuzado.jpg" alt="Shorts y Polleras Ginebra" />
+              <div class="placard-overlay">
+                <span class="placard-num">03</span>
+                <h3>Shorts &amp; Polleras</h3>
+                <span class="placard-cta">Ver categoría →</span>
+              </div>
+            </button>
+            <button type="button" class="placard-card" data-jump-cat="conjuntos">
+              <img src="images/conjunto-chocolate.jpg" alt="Conjuntos Ginebra" />
+              <div class="placard-overlay">
+                <span class="placard-num">04</span>
+                <h3>Conjuntos</h3>
+                <span class="placard-cta">Ver categoría →</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured New In on Home -->
+      <div class="section-block soft-bg">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">NUEVOS INGRESOS</p>
+              <h2>Destacados de la semana</h2>
+            </div>
+            <button type="button" class="btn btn-outline" data-tab="productos">Ver los 9 productos</button>
+          </div>
+          <div class="product-grid" id="homeFeaturedGrid"></div>
+        </div>
+      </div>
+
+      <!-- Mix & Match Promo Teaser -->
+      <div class="section-block">
+        <div class="container promo-combinar">
+          <div class="promo-copy">
+            <p class="eyebrow">PROBADOR INTERACTIVO</p>
+            <h2>Combiná tu propio look</h2>
+            <p>
+              Elegí una blusa o top, combinalo con un short o pollera, probá distintas opciones y comprá el outfit completo en un solo código QR por WhatsApp.
+            </p>
+            <button type="button" class="btn btn-primary" data-tab="combinar">Ir a Combiná tu Look →</button>
+          </div>
+          <div class="promo-preview-pair">
+            <img src="images/blusa-chocolate.jpg" alt="Blusa Chocolate" />
+            <img src="images/pollera-micro-tul.jpg" alt="Pollera Micro Tul" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Store Info -->
+      <div class="section-block soft-bg">
+        <div class="container store-card">
+          <div class="store-copy">
+            <p class="eyebrow">NUESTRA BOUTIQUE</p>
+            <h2>Te esperamos en Pueyrredón 993</h2>
+            <p class="store-desc">
+              Vení a probarte la colección en nuestro local de Salta Capital o pedí desde cualquier punto del país con envíos a toda Argentina.
+            </p>
+            <dl class="store-details">
+              <div>
+                <dt>Dirección</dt>
+                <dd>Pueyrredón 993, Salta Capital</dd>
+              </div>
+              <div>
+                <dt>Horarios</dt>
+                <dd>Todos los días de 9:00 a 20:00 hs</dd>
+              </div>
+              <div>
+                <dt>Envíos</dt>
+                <dd>Envíos a todo el país</dd>
+              </div>
+              <div>
+                <dt>Medios de pago</dt>
+                <dd>Transferencia · Tarjeta 1 pago o 3 cuotas sin interés</dd>
+              </div>
+            </dl>
+            <div class="store-actions">
+              <button type="button" class="btn btn-primary" id="generalQrBtn">Consultar por WhatsApp (QR)</button>
+              <a href="https://www.instagram.com/ginebramoda_" target="_blank" rel="noopener noreferrer" class="btn btn-outline">@ginebramoda_</a>
+            </div>
+          </div>
+          <div class="store-visual">
+            <div class="store-mosaic">
+              <img src="images/vestido-hilo-negro.jpg" alt="Vestido de Hilo Negro Ginebra" />
+              <img src="images/top-lentejuelas-punta.jpg" alt="Top de Lentejuelas en Punta Ginebra" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 2: PRODUCTOS ===================== -->
+    <section class="tab-panel" id="panel-productos" data-panel="productos" hidden>
+      <div class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">CATÁLOGO COMPLETO · ENVÍOS A TODO EL PAÍS</p>
+              <h2>Todos los productos</h2>
+            </div>
+            <div class="catalog-tools">
+              <input
+                type="search"
+                id="productSearch"
+                class="search-input"
+                placeholder="Buscar prenda (ej. vestido, short, top)..."
+                aria-label="Buscar prenda"
+              />
+            </div>
+          </div>
+
+          <div class="filter-tabs" id="productFilters" role="tablist" aria-label="Filtrar por categoría">
+            <button type="button" class="filter-btn active" data-filter="all">Todo</button>
+            <button type="button" class="filter-btn" data-filter="tops">Tops &amp; Blusas</button>
+            <button type="button" class="filter-btn" data-filter="bottoms">Shorts &amp; Polleras</button>
+            <button type="button" class="filter-btn" data-filter="vestidos">Vestidos</button>
+            <button type="button" class="filter-btn" data-filter="conjuntos">Conjuntos</button>
+          </div>
+
+          <div class="product-grid" id="productGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 3: COMBINÁ TU LOOK ===================== -->
+    <section class="tab-panel" id="panel-combinar" data-panel="combinar" hidden>
+      <div class="section-block">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">ESTUDIO MIX &amp; MATCH</p>
+              <h2>Combiná tu Look</h2>
+              <p class="section-sub">Probá distintas combinaciones de partes de arriba y abajo, elegí tus talles y comprá el outfit completo por WhatsApp.</p>
+            </div>
+            <button type="button" class="btn btn-outline" id="randomLookBtn">✦ Sorprenderme</button>
+          </div>
+
+          <div class="combiner-layout">
+            <!-- Visual Preview Stage -->
+            <div class="combiner-stage" id="combinerStage">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <!-- Controls Panel -->
+            <div class="combiner-controls">
+              <!-- Top Selector -->
+              <div class="combo-box">
+                <div class="combo-box-header">
+                  <span class="eyebrow">01 · PARTE DE ARRIBA</span>
+                  <div class="combo-arrows">
+                    <button type="button" class="arrow-btn" id="prevTopBtn" aria-label="Parte de arriba anterior">‹</button>
+                    <button type="button" class="arrow-btn" id="nextTopBtn" aria-label="Siguiente parte de arriba">›</button>
+                  </div>
+                </div>
+                <div class="combo-selected" id="selectedTopInfo"></div>
+                <div class="combo-thumbs" id="topThumbs"></div>
+              </div>
+
+              <!-- Bottom Selector -->
+              <div class="combo-box">
+                <div class="combo-box-header">
+                  <span class="eyebrow">02 · PARTE DE ABAJO</span>
+                  <div class="combo-arrows">
+                    <button type="button" class="arrow-btn" id="prevBottomBtn" aria-label="Parte de abajo anterior">‹</button>
+                    <button type="button" class="arrow-btn" id="nextBottomBtn" aria-label="Siguiente parte de abajo">›</button>
+                  </div>
+                </div>
+                <div class="combo-selected" id="selectedBottomInfo"></div>
+                <div class="combo-thumbs" id="bottomThumbs"></div>
+              </div>
+
+              <!-- Summary & Buy CTA -->
+              <div class="combo-summary">
+                <div class="combo-total-line">
+                  <div>
+                    <span class="combo-total-label">Total de tu combinación</span>
+                    <span class="combo-installments" id="comboInstallments"></span>
+                  </div>
+                  <strong class="combo-total-price" id="comboTotalPrice">$0</strong>
+                </div>
+                <div class="combo-cta-group">
+                  <button type="button" class="btn btn-primary full-width" id="buyComboQrBtn">
+                    Comprar este Look por WhatsApp (QR)
+                  </button>
+                  <button type="button" class="btn btn-outline full-width" id="addComboCartBtn">
+                    Agregar ambas prendas a la bolsa
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg viewBox="0 0 120 210" width="34" height="58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M84 36 C85 16, 73 10, 61 16 C40 27, 25 65, 25 99 C25 123, 39 135, 55 133 C70 131, 80 112, 86 78 L88 60" stroke="#CF6B80" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M88 60 C86 92, 84 134, 78 164 C73 187, 62 199, 51 196 C41 193, 40 176, 51 155 C63 132, 86 112, 102 82" stroke="#CF6B80" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-wordmark lg">GINEBRA</span>
+        <span class="brand-sub">MODA ♡</span>
+        <p class="footer-slogan">El amor propio combina con todo</p>
+      </div>
+      <p class="footer-meta">Pueyrredón 993, Salta Capital · Horarios: 9:00 a 20:00 hs · Envíos a todo el país</p>
+      <p class="footer-meta">Transferencia · Tarjeta de crédito 1 pago o 3 cuotas sin interés</p>
+      <p class="footer-copy">© 2026 Ginebra Moda. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom App-Style Navigation Bar -->
+  <nav class="mobile-bottom-bar" aria-label="Navegación móvil rápida">
+    <button type="button" class="mbar-btn active" data-tab="inicio">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+      </svg>
+      <span>Inicio</span>
+    </button>
+    <button type="button" class="mbar-btn" data-tab="productos">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1"/>
+        <rect x="14" y="3" width="7" height="7" rx="1"/>
+        <rect x="3" y="14" width="7" height="7" rx="1"/>
+        <rect x="14" y="14" width="7" height="7" rx="1"/>
+      </svg>
+      <span>Productos</span>
+    </button>
+    <button type="button" class="mbar-btn" data-tab="combinar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v18M3 12h18"/>
+        <circle cx="12" cy="12" r="8"/>
+      </svg>
+      <span>Combinar</span>
+    </button>
+    <button type="button" class="mbar-btn" id="mobileCartBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+        <path d="M3 6h18"/>
+      </svg>
+      <span>Bolsa (<b id="mobileCartCount">0</b>)</span>
+    </button>
+  </nav>
+
+  <!-- WhatsApp QR Checkout Modal (with Payment Options + Photo Share) -->
+  <div class="modal-backdrop" id="qrModal" hidden aria-hidden="true">
+    <div class="modal-dialog modal-qr" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+      <button class="modal-close" id="qrModalClose" aria-label="Cerrar ventana">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-header">
+        <p class="eyebrow">COMPRA DIRECTA POR WHATSAPP · ENVÍOS A TODO EL PAÍS</p>
+        <h3 id="qrModalTitle">Escaneá para comprar</h3>
+      </div>
+
+      <div class="modal-product-summary" id="qrProductSummary"></div>
+
+      <div class="modal-size-picker" id="qrSizePicker" hidden>
+        <span class="picker-label">Talle:</span>
+        <div class="size-pills" id="qrSizePills"></div>
+      </div>
+
+      <!-- Payment Method Selector -->
+      <div class="payment-selector" id="paymentSelector">
+        <span class="picker-label">Elegí tu medio de pago:</span>
+        <div class="payment-options" id="paymentOptions">
+          <button type="button" class="pay-chip active" data-payment="Transferencia">Transferencia</button>
+          <button type="button" class="pay-chip" data-payment="Tarjeta de crédito (1 pago)">Crédito 1 pago</button>
+          <button type="button" class="pay-chip" data-payment="Tarjeta de crédito (3 cuotas sin interés)" id="pay3CuotasBtn">3 cuotas sin interés</button>
+        </div>
+      </div>
+
+      <div class="qr-layout-row">
+        <div class="qr-stage">
+          <div class="qr-frame" id="qrCodeContainer" aria-label="Código QR de WhatsApp"></div>
+          <p class="qr-instruction">
+            Escaneá con tu celular para abrir WhatsApp con tu pedido y medio de pago listos.
+          </p>
+        </div>
+
+        <div class="qr-details-col">
+          <div class="message-preview">
+            <span class="preview-label">Mensaje que se enviará:</span>
+            <p id="qrMessagePreview"></p>
+          </div>
+          <p class="photo-hint">
+            📸 El mensaje incluye el enlace a la foto del producto. También podés compartir o descargar la foto para adjuntarla directo en el chat.
+          </p>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" id="qrDirectLink">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.72 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.43-8.42ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.45-4.44 9.9-9.89 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+          </svg>
+          Abrir en WhatsApp
+        </a>
+        <button class="btn btn-outline" id="sharePhotoBtn" type="button">📸 Compartir / Bajar foto</button>
+        <button class="btn btn-ghost" id="copyMsgBtn" type="button">Copiar texto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail Quick-View Modal (with Front Model + Real Mannequin Back toggle) -->
+  <div class="modal-backdrop" id="detailModal" hidden aria-hidden="true">
+    <div class="modal-dialog modal-detail" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="modal-close" id="detailModalClose" aria-label="Cerrar detalle">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="detail-grid" id="detailContent"></div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartDrawer" hidden aria-hidden="true">
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Bolsa de compras">
+      <div class="drawer-header">
+        <div>
+          <p class="eyebrow">TU SELECCIÓN</p>
+          <h3>Bolsa de compras</h3>
+        </div>
+        <button class="modal-close static" id="cartClose" aria-label="Cerrar bolsa">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="cartItems"></div>
+      <div class="drawer-footer">
+        <div class="cart-total-row">
+          <span>Total estimado</span>
+          <strong id="cartTotal">$0</strong>
+        </div>
+        <p class="cart-installment-note" id="cartInstallmentNote"></p>
+        <button class="btn btn-primary full-width" id="checkoutCartBtn" disabled>
+          Comprar todo por WhatsApp (QR)
+        </button>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>
