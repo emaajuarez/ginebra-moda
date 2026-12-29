@@ -1813,6 +1813,38 @@ button {
   color: var(--text-muted);
 }
 
+.cart-qty-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.cart-qty-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+.cart-qty-btn:hover {
+  border-color: var(--text);
+  background: var(--surface);
+}
+
+.cart-qty-val {
+  min-width: 18px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
 .cart-item-remove {
   background: none;
   border: none;

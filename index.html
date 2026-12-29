@@ -3,13 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; base-uri 'self';" />
   <title>Ginebra Moda — Indumentaria Femenina · Envíos a todo el país</title>
   <meta name="description" content="Ginebra Moda — Indumentaria femenina en Pueyrredón 993, Salta Capital. Envíos a todo el país y 3 cuotas sin interés. El amor propio combina con todo." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="Ginebra Moda" />
+  <meta property="og:title" content="Ginebra Moda — Indumentaria Femenina" />
+  <meta property="og:description" content="El amor propio combina con todo. Envíos a todo el país · 3 cuotas sin interés · Pueyrredón 993, Salta Capital." />
+  <meta property="og:url" content="https://emaajuarez.github.io/ginebra-moda/" />
+  <meta property="og:image" content="https://emaajuarez.github.io/ginebra-moda/images/conjunto-chocolate.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ginebra Moda — Indumentaria Femenina" />
+  <meta name="twitter:description" content="El amor propio combina con todo. Envíos a todo el país · 3 cuotas sin interés." />
+  <meta name="twitter:image" content="https://emaajuarez.github.io/ginebra-moda/images/conjunto-chocolate.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 210'%3E%3Crect width='120' height='210' rx='36' fill='%23FAF8F5'/%3E%3Cpath d='M84 36 C85 16,73 10,61 16 C40 27,25 65,25 99 C25 123,39 135,55 133 C70 131,80 112,86 78 L88 60' fill='none' stroke='%23CF6B80' stroke-width='10' stroke-linecap='round'/%3E%3Cpath d='M88 60 C86 92,84 134,78 164 C73 187,62 199,51 196 C41 193,40 176,51 155 C63 132,86 112,102 82' fill='none' stroke='%23CF6B80' stroke-width='6.5' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+  <script src="vendor/qrcode.min.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -121,20 +135,8 @@
   <main>
     <!-- ===================== TAB 1: INICIO ===================== -->
     <section class="tab-panel active" id="panel-inicio" data-panel="inicio">
-      <!-- Editorial Photoshoot Video Hero (plays real MP4 video if present, fallback to editorial reel) -->
+      <!-- Editorial Photoshoot Reel Hero -->
       <div class="hero-reel">
-        <video
-          class="hero-video"
-          id="heroVideo"
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="auto"
-          poster="images/conjunto-chocolate.jpg"
-        >
-          <source src="videos/hero-modelo.mp4" type="video/mp4" />
-        </video>
         <div class="reel-stage" id="reelStage" aria-hidden="true">
           <!-- Slide 1 -->
           <div class="reel-slide active">
@@ -526,18 +528,8 @@
       <div class="qr-layout-row">
         <div class="qr-stage">
           <div class="qr-frame" id="qrCodeContainer" aria-label="Código QR de WhatsApp"></div>
-          <p class="qr-instruction">
+          <p class="qr-instruction" id="qrInstruction">
             Escaneá con tu celular para abrir WhatsApp con tu pedido y medio de pago listos.
-          </p>
-        </div>
-
-        <div class="qr-details-col">
-          <div class="message-preview">
-            <span class="preview-label">Mensaje que se enviará:</span>
-            <p id="qrMessagePreview"></p>
-          </div>
-          <p class="photo-hint">
-            📸 El mensaje incluye el enlace a la foto del producto. También podés compartir o descargar la foto para adjuntarla directo en el chat.
           </p>
         </div>
       </div>
@@ -550,7 +542,6 @@
           Abrir en WhatsApp
         </a>
         <button class="btn btn-outline" id="sharePhotoBtn" type="button">📸 Compartir / Bajar foto</button>
-        <button class="btn btn-ghost" id="copyMsgBtn" type="button">Copiar texto</button>
       </div>
     </div>
   </div>

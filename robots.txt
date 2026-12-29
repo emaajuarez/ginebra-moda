@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://emaajuarez.github.io/ginebra-moda/sitemap.xml
