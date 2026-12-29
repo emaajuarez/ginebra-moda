@@ -13,7 +13,7 @@ const PRODUCTS = [
     defaultSize: "M",
     featured: true,
     image: "images/vestido-lentejuelas-negro.jpg",
-    backImage: "images/real/vestido-lentejuelas-espalda.jpg",
+    realImage: "images/real/vestido-lentejuelas-frente.jpg",
     description:
       "Mini vestido negro con breteles finitos, escote en V suave y bordado completo en lentejuelas negras sobre tul con delicado ruedo de encaje. Ideal para brillar de noche."
   },
@@ -28,7 +28,7 @@ const PRODUCTS = [
     defaultSize: "M",
     featured: true,
     image: "images/vestido-hilo-negro.jpg",
-    backImage: "images/real/vestido-hilo-espalda.jpg",
+    realImage: "images/real/vestido-hilo-frente.jpg",
     description:
       "Vestido tejido al crochet en hilo negro calado con maxi lentejuelas sutiles, escote en V y terminación festoneada. Un diseño artesanal único y sofisticado."
   },
@@ -43,7 +43,7 @@ const PRODUCTS = [
     defaultSize: "M",
     featured: true,
     image: "images/conjunto-chocolate.jpg",
-    backImage: "images/real/conjunto-choco-espalda.jpg",
+    realImage: "images/real/conjunto-choco-frente.jpg",
     description:
       "Conjunto completo de 2 piezas en plumeti/broderie chocolate: Blusa con volados y lazos frontales ($42.000) + Short con vuelos y puntilla broderie ($45.000)."
   },
@@ -58,7 +58,7 @@ const PRODUCTS = [
     defaultSize: "M",
     combinableRole: "top",
     image: "images/blusa-chocolate.jpg",
-    backImage: "images/real/conjunto-choco-espalda.jpg",
+    realImage: "images/real/conjunto-choco-frente.jpg",
     description:
       "Blusa sin mangas en algodón plumeti tono chocolate, con cuerpo elastizado, volados en sisas y escote en V con doble lazo frontal."
   },
@@ -73,7 +73,7 @@ const PRODUCTS = [
     defaultSize: "M",
     combinableRole: "bottom",
     image: "images/short-vuelos-chocolate.jpg",
-    backImage: "images/real/conjunto-choco-espalda.jpg",
+    realImage: "images/real/conjunto-choco-frente.jpg",
     description:
       "Short pollera con vuelos escalonados en tono chocolate y delicada terminación de broderie calado en el ruedo. Fresco y femenino."
   },
@@ -89,6 +89,7 @@ const PRODUCTS = [
     featured: true,
     combinableRole: "bottom",
     image: "images/short-gamuzado.jpg",
+    realImage: "images/real/short-gamuzado-frente.jpg",
     description:
       "Short tiro alto confeccionado en gamuza suave tono chocolate, con pinzas delanteras y pasacintos. Calce sastrero relajado ideal para elevar cualquier look."
   },
@@ -103,6 +104,7 @@ const PRODUCTS = [
     defaultSize: "M",
     combinableRole: "top",
     image: "images/top-lentejuelas.jpg",
+    realImage: "images/real/top-lentejuelas-frente.jpg",
     description:
       "Top tejido calado de manga larga en tono marfil, completamente bordado con lentejuelas plateadas e iridiscentes. Luminoso y delicado."
   },
@@ -117,6 +119,7 @@ const PRODUCTS = [
     defaultSize: "M",
     combinableRole: "bottom",
     image: "images/pollera-micro-tul.jpg",
+    realImage: "images/real/pollera-micro-tul-frente.jpg",
     description:
       "Minifalda en micro tul blanco con delicado frunce lateral y paños translúcidos con caída liviana. Femenina, fresca y súper versátil."
   },
@@ -131,6 +134,7 @@ const PRODUCTS = [
     defaultSize: "M",
     combinableRole: "top",
     image: "images/top-lentejuelas-punta.jpg",
+    realImage: "images/real/top-lentejuelas-punta-frente.jpg",
     description:
       "Top halter escote en V con terminación asimétrica en punta, bordado con maxi lentejuelas tono chocolate y destellos bronce."
   }
@@ -603,15 +607,15 @@ function openDetailModal(productId, view = "model", pushUrl = true) {
   const product = PRODUCTS.find((p) => p.id === productId);
   if (!product) return;
   state.detailProductId = productId;
-  state.detailView = view === "back" && product.backImage ? "back" : "model";
+  state.detailView = view === "real" && product.realImage ? "real" : "model";
   const currentSize = state.selectedSizes[product.id];
-  const imgSrc = state.detailView === "back" && product.backImage ? product.backImage : product.image;
+  const imgSrc = state.detailView === "real" && product.realImage ? product.realImage : product.image;
 
-  const galleryTabs = product.backImage
+  const galleryTabs = product.realImage
     ? `
       <div class="detail-view-tabs">
-        <button type="button" class="view-tab ${state.detailView === "model" ? "active" : ""}" data-detail-view="model" data-id="${product.id}">En modelo (Frente)</button>
-        <button type="button" class="view-tab ${state.detailView === "back" ? "active" : ""}" data-detail-view="back" data-id="${product.id}">Foto real (Espalda)</button>
+        <button type="button" class="view-tab ${state.detailView === "model" ? "active" : ""}" data-detail-view="model" data-id="${product.id}">En modelo</button>
+        <button type="button" class="view-tab ${state.detailView === "real" ? "active" : ""}" data-detail-view="real" data-id="${product.id}">Foto real (Frente)</button>
       </div>
     `
     : "";
